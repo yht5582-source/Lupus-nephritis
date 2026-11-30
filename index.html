@@ -13,7 +13,87 @@
 @media print{.mm-toolbar,.mm-count,.mm-d-actions,.mm-d-nav{display:none}.mm-layout{grid-template-columns:1fr}.mm-detail{position:static}}
 
 .decision-tag{display:inline-block;background:#e8f1fb;color:#20567d;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin:0 5px 5px 0}.decision-tag.orange{background:#fff1d6;color:#8c5a0a}.decision-tag.red{background:#fce8e8;color:#9b3232}.decision-item{padding:11px 14px;border-left:4px solid #3778a5;background:#f5f9fd;border-radius:6px;margin:9px 0}.decision-item.amber{border-color:#c48920;background:#fffbf1}.decision-item.red{border-color:#c43f50;background:#fff4f4}.decision-item.green{border-color:#237d64;background:#f1faf5}.decision-item h3{font-size:16px;margin:0 0 4px}.decision-item p{margin:4px 0}.decision-mini{display:flex;gap:9px;flex-wrap:wrap}.decision-mini span{background:#eaf1f7;padding:5px 9px;border-radius:7px;font-size:13px}.personal-status{font-weight:800;font-size:18px}.person-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}.person-toolbar button{min-width:150px}.person-footer{font-size:12px;color:#52677b}.lab-fields{grid-template-columns:repeat(4,minmax(0,1fr))}table.rank td{vertical-align:middle}table.rank tr.best td{background:#f1faf5}table.rank tr.selected td{background:#e6f4ee;box-shadow:inset 0 2px 0 #187b65,inset 0 -2px 0 #187b65}.combo-brief{color:#1f4e72;font-weight:600;margin:3px 0}.sel-btn{padding:7px 10px;font-size:13px;white-space:nowrap}#ppDoseHead{scroll-margin-top:12px}.dose-ref{margin:12px 0;background:#fff}.dose-ref table{margin-top:6px}.dose-ref td:first-child{white-space:nowrap;font-weight:650}table.rank tr.excluded td{color:#7b8794}.rank-bar{height:8px;background:#e6eef5;border-radius:6px;min-width:70px}.rank-bar i{display:block;height:100%;background:#187b65;border-radius:6px}.best-combo h3{font-size:18px}.rule-head{margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}.person-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}@media(max-width:900px){.lab-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.person-cols{grid-template-columns:1fr}.person-toolbar button{min-width:0;flex:1}}
-</style></head><body><header><span class="tag">KDIGO 2024 · ACR 2024/2025 · EULAR 2023/2025 · Taiwan NHI</span><h1>Lupus Nephritis Navigator</h1><p>狼瘡性腎炎：診斷、病理分型、治療選擇、療效追蹤與健保資格判讀</p></header><main><div class="notice"><strong>醫療決策輔助工具，不取代臨床判斷。</strong>適用成人、非妊娠患者的主要流程；快速惡化腎功能、疑似 TMA、嚴重感染與妊娠需專案處置。健保規定可能更新，申報前須核對健保署最新公告及院內藥審。</div><nav class="tabs" role="tablist" aria-label="主功能"><button class="tab" aria-selected="true" data-tab="diagnosis">01 診斷評估</button><button class="tab" aria-selected="false" data-tab="treatment">02 治療決策</button><button class="tab" aria-selected="false" data-tab="meds">03 藥物比較</button><button class="tab" aria-selected="false" data-tab="monitor">04 療效追蹤</button><button class="tab" aria-selected="false" data-tab="nhi">05 台灣健保</button><button class="tab" aria-selected="false" data-tab="sources">06 指引來源</button><button class="tab" aria-selected="false" data-tab="cases">07 病例與測驗</button><button class="tab" aria-selected="false" data-tab="longitudinal">08 縱向趨勢</button><button class="tab" aria-selected="false" data-tab="mindmap">09 診療心智圖</button><button class="tab" aria-selected="false" data-tab="personalized">10 個別化用藥建議</button></nav>
+</style><style>
+/* print-hierarchy:start */
+@media print {
+  :root {
+    --paper-ink: #17232e;
+    --paper-muted: #3a4755;
+    --paper-rule: #718190;
+    --paper-accent: #1c4861;
+    --paper-warning: #742c24;
+    --paper-fill: #eff4f7;
+  }
+  :where(main, article, section, .card, .panel, .printreport) :is(h2, h3):not(:where(.mm *, .mind *, .mindmap *, .map-node *, .quiz-card *, .q-card *)),
+  :is(.section-title, .sectiontitle, .report-section-title, .paper-section-title) {
+    color: var(--paper-ink);
+    line-height: 1.3;
+    break-after: avoid;
+    page-break-after: avoid;
+    border-bottom: 1pt solid var(--paper-rule);
+    padding-block-end: 0.24em;
+  }
+  :is(h1, h4, summary, caption) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading, .paper-title) {
+    color: var(--paper-ink);
+    border-top: 3pt solid var(--paper-accent);
+    border-bottom: 0.75pt solid var(--paper-rule);
+    padding-block: 0.45em;
+    margin-block-end: 0.65em;
+    break-inside: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading) h1 {
+    color: var(--paper-ink);
+    line-height: 1.21;
+    margin: 0 0 0.28em;
+  }
+  :is(.print-header, .print-head, .print-heading) p { margin: 0; color: var(--paper-muted); }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) {
+    border: 0.75pt solid var(--paper-rule);
+    border-block-start: 2pt solid var(--paper-accent);
+    background: var(--paper-fill);
+    color: var(--paper-ink);
+  }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) :is(b, strong, .value, .score-num, .kpi-value) {
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.verdict, .result-head, .result-header, .result-top, .mi-verdict, .paper-decision) {
+    color: var(--paper-ink);
+    border-inline-start: 3pt solid var(--paper-accent);
+    padding-inline-start: 0.65em;
+    break-after: avoid;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert, .alert-box, .alert-danger, .alert-warning, .paper-warning) {
+    border-inline-start: 3pt solid var(--paper-warning);
+    padding-inline-start: 0.65em;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert-danger, .paper-warning) :is(h2,h3,h4,strong,b) {
+    color: var(--paper-warning);
+  }
+  :is(.paper-title,.paper-section-title,.paper-decision,.paper-key,.paper-warning,.paper-meta,.paper-line) { display: block; }
+  .paper-title { font-size: 17pt; font-weight: 750; }
+  .paper-section-title { font-weight: 750; margin-block: 0.38em 0.12em; }
+  :is(.paper-key,.paper-warning,.paper-decision) { padding-block: 0.18em; margin-block: 0.2em; }
+  .paper-decision { font-weight: 750; }
+  .paper-meta { color: var(--paper-muted); }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(thead, tfoot) { break-inside: avoid; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead { display: table-header-group; }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(th,td) { vertical-align: top; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead th {
+    color: var(--paper-ink);
+    border-block-end: 1pt solid var(--paper-rule);
+    font-weight: 750;
+  }
+  :is(main, article, section, .printreport) :is(p,li,pre) { orphans: 2; widows: 2; }
+
+}
+/* print-hierarchy:end */
+</style>
+</head><body><header><span class="tag">KDIGO 2024 · ACR 2024/2025 · EULAR 2023/2025 · Taiwan NHI</span><h1>Lupus Nephritis Navigator</h1><p>狼瘡性腎炎：診斷、病理分型、治療選擇、療效追蹤與健保資格判讀</p></header><main><div class="notice"><strong>醫療決策輔助工具，不取代臨床判斷。</strong>適用成人、非妊娠患者的主要流程；快速惡化腎功能、疑似 TMA、嚴重感染與妊娠需專案處置。健保規定可能更新，申報前須核對健保署最新公告及院內藥審。</div><nav class="tabs" role="tablist" aria-label="主功能"><button class="tab" aria-selected="true" data-tab="diagnosis">01 診斷評估</button><button class="tab" aria-selected="false" data-tab="treatment">02 治療決策</button><button class="tab" aria-selected="false" data-tab="meds">03 藥物比較</button><button class="tab" aria-selected="false" data-tab="monitor">04 療效追蹤</button><button class="tab" aria-selected="false" data-tab="nhi">05 台灣健保</button><button class="tab" aria-selected="false" data-tab="sources">06 指引來源</button><button class="tab" aria-selected="false" data-tab="cases">07 病例與測驗</button><button class="tab" aria-selected="false" data-tab="longitudinal">08 縱向趨勢</button><button class="tab" aria-selected="false" data-tab="mindmap">09 診療心智圖</button><button class="tab" aria-selected="false" data-tab="personalized">10 個別化用藥建議</button></nav>
 <section id="diagnosis"><div class="grid"><div class="card"><h2>臨床與檢驗輸入</h2><div class="fields"><div><label for="sle">SLE 病史</label><select id="sle"><option value="yes">已確立 SLE</option><option value="suspected">疑似 SLE</option></select></div><div><label for="pcr">尿蛋白 UPCR (g/g)</label><input id="pcr" type="number" min="0" step="0.1" value="1.8"></div><div><label for="egfr">eGFR (mL/min/1.73m²)</label><input id="egfr" type="number" min="0" step="1" value="65"></div><div><label for="hem">活動性尿沉渣</label><select id="hem"><option value="no">無</option><option value="yes">有（血尿/紅血球圓柱等）</option></select></div><div><label for="trend">腎功能變化</label><select id="trend"><option value="stable">穩定</option><option value="down">持續惡化 / 原因未明</option></select></div><div><label for="biopsy">腎臟切片</label><select id="biopsy"><option value="none">尚未切片</option><option value="I">Class I</option><option value="II">Class II</option><option value="III">Class III</option><option value="IV">Class IV</option><option value="III+V">Class III + V</option><option value="IV+V">Class IV + V</option><option value="V">Pure Class V</option><option value="VI">Class VI</option></select></div></div><div class="row"><button class="btn" id="evaluate">評估診斷與下一步</button><button class="btn secondary" id="toTreatment">帶入治療決策</button></div></div><div class="card"><h2>建議診斷流程</h2><div class="step"><strong>1. 確認腎臟受累</strong><div class="muted">尿液常規與沉渣、UPCR/24 小時蛋白尿、Cr/eGFR、血壓、血清白蛋白。</div></div><div class="step"><strong>2. 評估 SLE 活性</strong><div class="muted">C3/C4、anti-dsDNA、CBC、肝腎功能及腎外症狀；排除感染、藥物毒性及其他腎病。</div></div><div class="step"><strong>3. 考慮腎臟切片</strong><div class="muted">ACR：蛋白尿 >0.5 g/g 或原因不明腎功能下降，建議考慮切片；若臨床惡化，不應因等待完整血清檢驗而延誤。</div></div><div class="step"><strong>4. 病理判讀</strong><div class="muted">ISN/RPS Class、activity/chronicity index、細胞性/纖維性 crescents、TMA、伴隨血管病變與慢性疤痕。</div></div><div id="dxResult" class="result" aria-live="polite"></div></div></div></section>
 <section id="treatment" hidden><div class="grid"><div class="card"><h2>個別化治療條件</h2><div class="fields"><div><label for="tclass">病理分型</label><select id="tclass"><option>III</option><option>IV</option><option>III+V</option><option>IV+V</option><option>V</option><option>II</option><option>I</option><option>VI</option></select></div><div><label for="tegfr">eGFR</label><input id="tegfr" type="number" value="65" min="0"></div><div><label for="tpcr">UPCR (g/g)</label><input id="tpcr" type="number" value="1.8" min="0" step="0.1"></div><div><label for="twt">體重 (kg)</label><input id="twt" type="number" value="58" min="20" max="250" step="0.1"></div><div><label for="tage">年齡</label><input id="tage" type="number" value="35" min="18" max="100" step="1"></div><div><label for="tdm">糖尿病／血糖異常</label><select id="tdm"><option value="no">無</option><option value="yes">有</option></select></div><div><label for="extra">明顯腎外 SLE 活性</label><select id="extra"><option value="no">無 / 輕微</option><option value="yes">有</option></select></div><div><label for="rapid">快速腎功能惡化 / crescent</label><select id="rapid"><option value="no">無</option><option value="yes">有</option></select></div><div><label for="preg">妊娠 / 近期備孕</label><select id="preg"><option value="no">否</option><option value="yes">是</option></select></div><div><label for="scar">病理慢性化、無明顯活動性</label><select id="scar"><option value="no">否</option><option value="yes">是</option></select></div><div><label for="phase">目前治療階段</label><select id="phase"><option value="new">初次診斷 / 復發</option><option value="response">已部分反應</option><option value="maint">已完全緩解</option></select></div></div><div class="row"><button class="btn" id="recommend">產生治療建議</button><button class="btn secondary" id="toNhi">檢視健保資格</button></div></div><div class="card"><h2>治療建議</h2><div id="txResult" class="result" aria-live="polite"></div></div></div><div class="card"><h2>共通治療及安全措施</h2><div class="two"><div><h3>基礎保護</h3><ul><li>除禁忌外使用 hydroxychloroquine（HCQ），依體重、腎功能及眼科風險調整與追蹤。</li><li>控制血壓與蛋白尿，依情況選擇 ACEi/ARB；監測鉀與 Cr。</li><li>評估血栓、感染、骨質疏鬆、心血管風險及疫苗；免疫抑制前評估 HBV/HCV/TB。</li></ul></div><div><h3>用藥安全</h3><ul><li>MMF/MPA、CYC、CNI 需監測 CBC、肝腎功能及感染。</li><li>CNI 在腎功能顯著下降、血壓難控制或 TMA 懷疑時特別審慎。</li><li>備孕與懷孕：避免 MMF、CYC（特殊救命情境例外）、ACEi/ARB 及相關禁忌藥；跨科會診。</li></ul></div></div></div></section>
 <section id="meds" hidden><div class="card"><h2>藥物與治療組合比較</h2><p class="muted">以下為成人常見指引方案與臨床參考範圍；實際處方依病情、體重、eGFR、感染與院內規範調整，不提供自動處方。</p><div style="overflow:auto"><table><thead><tr><th>藥物</th><th>常見用法 / 定位</th><th>注意事項</th><th>台灣給付提示</th></tr></thead><tbody><tr><td>HCQ</td><td>多數 SLE/LN 的基礎用藥，常以 ≤5 mg/kg/day 實際體重作長期風險考量</td><td>視網膜檢查、腎功能調整、QT 風險</td><td>依藥品適應症及健保規範</td></tr><tr><td>Glucocorticoid</td><td>ACR：IV methylprednisolone 250–1000 mg/day × 1–3 天，接續 prednisone ≤0.5 mg/kg/day（最大 40 mg/day），6 個月目標 ≤5 mg/day</td><td>感染、血糖、骨骼、胃腸與血壓</td><td>依常規規範</td></tr><tr><td>MMF / MPA</td><td>MPAA 主幹：MMF 常見 2–3 g/day；MPA 酯鹽依等效劑量</td><td>骨髓抑制、腸胃副作用、致畸；孕前轉換</td><td>核對院內適應症及申報規定</td></tr><tr><td>IV Cyclophosphamide</td><td>Euro-Lupus 500 mg IV 每 2 週，共 6 次；高風險者個別化選方案</td><td>感染、不孕風險、膀胱毒性、血球低下</td><td>依核准適應症及申報</td></tr><tr><td>Belimumab</td><td>與 MPAA 或 CYC 方案併用；國際指引可作初始三重治療組件</td><td>感染、情緒與神經精神症狀、HBV 等風險評估</td><td><strong>LN 健保：符合條件且事前審查</strong>，見健保分頁</td></tr><tr><td>Voclosporin / Tacrolimus</td><td>CNI + MPAA + steroid；proteinuria 高且 eGFR 保留者較適合（eGFR ≤45 一般不建議 voclosporin 起始）</td><td>腎毒性、血壓、血鉀、交互作用；Tac 需藥物濃度監測</td><td>Voclosporin 是否收載 / LN 給付須即時查證；Tac 依品項規定</td></tr><tr><td>Azathioprine</td><td>特定維持治療、備孕或 MMF 不適用時</td><td>TPMT/NUDT15 風險、CBC/LFT、交互作用</td><td>依品項核對</td></tr><tr><td>Rituximab / anti-CD20</td><td>難治型個案專科評估，不視為一般 LN 標準第一線</td><td>輸注反應、HBV 再活化、低 IgG、感染</td><td>LN 專屬健保給付不可逕自假定</td></tr><tr><td>Obinutuzumab</td><td>2025 年美國 FDA 核准成人活動性 LN（併用標準治療）；EULAR 2025 已納入選項；REGENCY 排除 eGFR &lt;30 及 RPGN</td><td>輸注反應、HBV 再活化、感染、低 IgG、嗜中性球低下</td><td>台灣 TFDA 許可與 LN 健保給付須即時查證</td></tr></tbody></table></div></div></section>
