@@ -93,6 +93,22 @@
 }
 /* print-hierarchy:end */
 </style>
+<style data-paper-lead-style>
+ .paper-spotlight{display:none}
+ @media print {
+  .paper-spotlight{
+   display:block!important;box-sizing:border-box;color:#17232e;
+   background:#edf4f6;border:1pt solid #708591;border-inline-start:3pt solid #1c4861;
+   padding:6pt 9pt;margin:0 0 8pt;break-inside:avoid;font:10.5pt/1.4 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+   print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow-wrap:anywhere;
+  }
+  body>.paper-spotlight{max-width:100%;margin-inline:0}
+  .paper-spotlight h2{font-size:13pt;color:#1c4861;margin:0 0 3pt;break-after:avoid}
+  .paper-spotlight p{margin:2pt 0;color:#17232e}
+  .paper-spotlight small{display:block;color:#3a4755;margin-top:3pt;font-size:8.5pt}
+  .paper-spotlight b{font-weight:750}
+ }
+ </style>
 </head><body><header><span class="tag">KDIGO 2024 · ACR 2024/2025 · EULAR 2023/2025 · Taiwan NHI</span><h1>Lupus Nephritis Navigator</h1><p>狼瘡性腎炎：診斷、病理分型、治療選擇、療效追蹤與健保資格判讀</p></header><main><div class="notice"><strong>醫療決策輔助工具，不取代臨床判斷。</strong>適用成人、非妊娠患者的主要流程；快速惡化腎功能、疑似 TMA、嚴重感染與妊娠需專案處置。健保規定可能更新，申報前須核對健保署最新公告及院內藥審。</div><nav class="tabs" role="tablist" aria-label="主功能"><button class="tab" aria-selected="true" data-tab="diagnosis">01 診斷評估</button><button class="tab" aria-selected="false" data-tab="treatment">02 治療決策</button><button class="tab" aria-selected="false" data-tab="meds">03 藥物比較</button><button class="tab" aria-selected="false" data-tab="monitor">04 療效追蹤</button><button class="tab" aria-selected="false" data-tab="nhi">05 台灣健保</button><button class="tab" aria-selected="false" data-tab="sources">06 指引來源</button><button class="tab" aria-selected="false" data-tab="cases">07 病例與測驗</button><button class="tab" aria-selected="false" data-tab="longitudinal">08 縱向趨勢</button><button class="tab" aria-selected="false" data-tab="mindmap">09 診療心智圖</button><button class="tab" aria-selected="false" data-tab="personalized">10 個別化用藥建議</button></nav>
 <section id="diagnosis"><div class="grid"><div class="card"><h2>臨床與檢驗輸入</h2><div class="fields"><div><label for="sle">SLE 病史</label><select id="sle"><option value="yes">已確立 SLE</option><option value="suspected">疑似 SLE</option></select></div><div><label for="pcr">尿蛋白 UPCR (g/g)</label><input id="pcr" type="number" min="0" step="0.1" value="1.8"></div><div><label for="egfr">eGFR (mL/min/1.73m²)</label><input id="egfr" type="number" min="0" step="1" value="65"></div><div><label for="hem">活動性尿沉渣</label><select id="hem"><option value="no">無</option><option value="yes">有（血尿/紅血球圓柱等）</option></select></div><div><label for="trend">腎功能變化</label><select id="trend"><option value="stable">穩定</option><option value="down">持續惡化 / 原因未明</option></select></div><div><label for="biopsy">腎臟切片</label><select id="biopsy"><option value="none">尚未切片</option><option value="I">Class I</option><option value="II">Class II</option><option value="III">Class III</option><option value="IV">Class IV</option><option value="III+V">Class III + V</option><option value="IV+V">Class IV + V</option><option value="V">Pure Class V</option><option value="VI">Class VI</option></select></div></div><div class="row"><button class="btn" id="evaluate">評估診斷與下一步</button><button class="btn secondary" id="toTreatment">帶入治療決策</button></div></div><div class="card"><h2>建議診斷流程</h2><div class="step"><strong>1. 確認腎臟受累</strong><div class="muted">尿液常規與沉渣、UPCR/24 小時蛋白尿、Cr/eGFR、血壓、血清白蛋白。</div></div><div class="step"><strong>2. 評估 SLE 活性</strong><div class="muted">C3/C4、anti-dsDNA、CBC、肝腎功能及腎外症狀；排除感染、藥物毒性及其他腎病。</div></div><div class="step"><strong>3. 考慮腎臟切片</strong><div class="muted">ACR：蛋白尿 >0.5 g/g 或原因不明腎功能下降，建議考慮切片；若臨床惡化，不應因等待完整血清檢驗而延誤。</div></div><div class="step"><strong>4. 病理判讀</strong><div class="muted">ISN/RPS Class、activity/chronicity index、細胞性/纖維性 crescents、TMA、伴隨血管病變與慢性疤痕。</div></div><div id="dxResult" class="result" aria-live="polite"></div></div></div></section>
 <section id="treatment" hidden><div class="grid"><div class="card"><h2>個別化治療條件</h2><div class="fields"><div><label for="tclass">病理分型</label><select id="tclass"><option>III</option><option>IV</option><option>III+V</option><option>IV+V</option><option>V</option><option>II</option><option>I</option><option>VI</option></select></div><div><label for="tegfr">eGFR</label><input id="tegfr" type="number" value="65" min="0"></div><div><label for="tpcr">UPCR (g/g)</label><input id="tpcr" type="number" value="1.8" min="0" step="0.1"></div><div><label for="twt">體重 (kg)</label><input id="twt" type="number" value="58" min="20" max="250" step="0.1"></div><div><label for="tage">年齡</label><input id="tage" type="number" value="35" min="18" max="100" step="1"></div><div><label for="tdm">糖尿病／血糖異常</label><select id="tdm"><option value="no">無</option><option value="yes">有</option></select></div><div><label for="extra">明顯腎外 SLE 活性</label><select id="extra"><option value="no">無 / 輕微</option><option value="yes">有</option></select></div><div><label for="rapid">快速腎功能惡化 / crescent</label><select id="rapid"><option value="no">無</option><option value="yes">有</option></select></div><div><label for="preg">妊娠 / 近期備孕</label><select id="preg"><option value="no">否</option><option value="yes">是</option></select></div><div><label for="scar">病理慢性化、無明顯活動性</label><select id="scar"><option value="no">否</option><option value="yes">是</option></select></div><div><label for="phase">目前治療階段</label><select id="phase"><option value="new">初次診斷 / 復發</option><option value="response">已部分反應</option><option value="maint">已完全緩解</option></select></div></div><div class="row"><button class="btn" id="recommend">產生治療建議</button><button class="btn secondary" id="toNhi">檢視健保資格</button></div></div><div class="card"><h2>治療建議</h2><div id="txResult" class="result" aria-live="polite"></div></div></div><div class="card"><h2>共通治療及安全措施</h2><div class="two"><div><h3>基礎保護</h3><ul><li>除禁忌外使用 hydroxychloroquine（HCQ），依體重、腎功能及眼科風險調整與追蹤。</li><li>控制血壓與蛋白尿，依情況選擇 ACEi/ARB；監測鉀與 Cr。</li><li>評估血栓、感染、骨質疏鬆、心血管風險及疫苗；免疫抑制前評估 HBV/HCV/TB。</li></ul></div><div><h3>用藥安全</h3><ul><li>MMF/MPA、CYC、CNI 需監測 CBC、肝腎功能及感染。</li><li>CNI 在腎功能顯著下降、血壓難控制或 TMA 懷疑時特別審慎。</li><li>備孕與懷孕：避免 MMF、CYC（特殊救命情境例外）、ACEi/ARB 及相關禁忌藥；跨科會診。</li></ul></div></div></div></section>
@@ -746,4 +762,48 @@ function planHTML(p,r,L){
 }
 
 tab(location.hash.slice(1)||'diagnosis',{noScroll:true,init:true});
-</script></body></html>
+</script><script data-paper-lead-rules>
+ (() => {
+  const config={"file":"index.html","rows":[["診斷","#dxResult h2, #dxResult h3"],["治療評估","#txResult h2, #txResult h3"],["療效判讀","#responseResult h2, #responseResult h3"]]};
+  const wraps = '#paper-spotlight';
+  const clear=()=>document.querySelector(wraps)?.remove();
+  const normalize=s=>String(s).replace(/\s+/g,' ').trim();
+  function shown(node,root,locked){
+   for(let cur=node;cur&&cur!==root;cur=cur.parentElement){
+    if(cur.hidden||cur.getAttribute('aria-hidden')==='true'||cur.style.display==='none'||cur.classList.contains('empty')||cur.classList.contains('d-none'))return false;
+    if(!locked){const st=getComputedStyle(cur);if(st.display==='none'||st.visibility==='hidden')return false;}
+   }
+   return !!node?.isConnected;
+  }
+  function prepare(){
+   clear();
+   const root=config.scope?document.querySelector(config.scope):document.body;
+   if(!root||(!config.locked&&!shown(root,document.documentElement,false)))return;
+   if(config.guard&&!config.guard.some(sel=>[...root.querySelectorAll(sel)].some(n=>shown(n,root,config.locked))))return;
+   const rows=[];let size=0;
+   for(const [label,selector] of config.rows){
+    const values=[...new Set([...root.querySelectorAll(selector)]
+      .filter(n=>shown(n,root,config.locked))
+      .map(n=>normalize(n.innerText||n.textContent))
+      .filter(t=>t&&t.length<=220&&!/^(?:[-—–.]+|待輸入|待填寫|未填|未評估|尚未產生報告。?)$/.test(t)&&!/^(?:請(?:先)?輸入|尚未填寫|尚未評估)/.test(t)))];
+    const joined=values.join('；');
+    if(joined&&joined.length<=250&&size+joined.length<=550){ rows.push([label,joined]);size+=joined.length; }
+   }
+   if(!rows.length)return;
+   const panel=document.createElement('aside');panel.className='paper-spotlight';panel.id='paper-spotlight';
+   const head=document.createElement('h2');head.textContent='列印重點';panel.append(head);
+   for(const [label,value] of rows){
+    const p=document.createElement('p'),b=document.createElement('b');
+    b.textContent=label+'：';p.append(b,document.createTextNode(value));panel.append(p);
+   }
+   const note=document.createElement('small');note.textContent='摘自本頁既有結果；完整判讀與限制見下方。';panel.append(note);
+   const title=[...root.querySelectorAll(config.title||':scope > h1,:scope > .print-header,:scope > .print-head,:scope > header')].find(n=>n.parentElement===root&&shown(n,root,config.locked));
+   if(title)title.after(panel);else root.prepend(panel);
+  }
+  const wire=()=>window.addEventListener('beforeprint',prepare);
+  if(document.readyState==='complete')wire();else window.addEventListener('load',wire,{once:true});
+  window.addEventListener('afterprint',clear);
+  window.addEventListener('pagehide',clear);
+ })();
+ </script>
+</body></html>
